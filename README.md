@@ -1,2 +1,6 @@
-# cpu-gpu-core-temps-overlay
-cpu-gpu-core-temps-overlay
+# Install
+winget install pawnio
+
+build
+
+run as admin
