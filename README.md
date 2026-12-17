@@ -1,6 +1,6 @@
 # Install
 winget install pawnio
 
-build
+cargo build --release
 
 run as admin
