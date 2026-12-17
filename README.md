@@ -1,8 +1,8 @@
 # Install
-winget install pawnio
+`winget install pawnio`
 
 Install rust: https://rust-lang.org/tools/install/
 
-cargo build --release
+`cargo build --release`
 
-run as admin
+run as admin, the exe should be in ./target/release/...
