@@ -1,0 +1,88 @@
+Time (μs)   Sum (μs)  Command
+     21749      21749 > fish --version
+        47      12475 > fish_add_path -p /c/Users/jakl/.cargo/bin
+        36         36 -> argparse -x g,U -x P,U -x a,p g/global U/universal P/path p/prepend a/append h/help m/move v/verbose n/dry-run -- $argv
+         5          9 -> if set -q _flag_help...
+         4          4 --> set -q _flag_help
+         7          7 -> set -l scope $_flag_global $_flag_universal
+         3          9 -> if not set -q scope[1]...
+         3          3 --> not set -q scope[1]
+         3          3 --> not set -q fish_user_paths
+         4          4 -> set -l var fish_user_paths
+         2          2 -> set -q _flag_path
+         7          7 -> set -l mode $_flag_prepend $_flag_append
+         2          2 -> set -q mode[1]
+       120        120 -> status current-command | string match -rq '^fish_add_path$'
+         5          5 -> set -l newpaths
+         3          3 -> set -l indexes
+        12        545 -> for path in $argv...
+       129        246 --> set -l p (builtin realpath -s -- $path 2>/dev/null)
+       117        117 ---> builtin realpath -s -- $path 2>/dev/null
+        15        108 --> if not test -d "$p"...
+        93         93 ---> not test -d "$p"
+         7        179 --> if set -l ind (contains -i -- $p $$var)...
+       141        159 ---> set -l ind (contains -i -- $p $$var)
+        18         18 ----> contains -i -- $p $$var
+         7          7 ---> not contains -- $p $newpaths
+         6          6 ---> set -a newpaths $p
+         8          8 -> set -l newvar $$var
+        13         16 -> if set -q _flag_move...
+         3          3 --> set -q _flag_move
+         8          8 -> set $mode newvar $newpaths
+         7      11647 -> if set -q newpaths[1]...
+         2          2 --> set -q newpaths[1]
+         2          8 --> if set -q _flag_verbose...
+         3          3 ---> set -q _flag_verbose
+         3          3 ---> set -q _flag_n
+         3          3 --> not set -q _flag_n
+        18      11624 --> set $scope $var $newvar
+        20      11606 ---> __fish_reconstruct_path VARIABLE SET fish_user_paths
+     10363      10363 ----> set -l new_user_path
+       138        228 ----> for path in (string split : -- $fish_user_paths)...
+        21         21 -----> string split : -- $fish_user_paths
+         6         22 -----> if not contains -- $path $new_user_path...
+         9          9 ------> not contains -- $path $new_user_path
+         7          7 ------> set -a new_user_path $path
+         2         15 -----> if not contains -- $path $new_user_path...
+         7          7 ------> not contains -- $path $new_user_path
+         6          6 ------> set -a new_user_path $path
+         3         15 -----> if not contains -- $path $new_user_path...
+         6          6 ------> not contains -- $path $new_user_path
+         6          6 ------> set -a new_user_path $path
+         4         17 -----> if not contains -- $path $new_user_path...
+         7          7 ------> not contains -- $path $new_user_path
+         6          6 ------> set -a new_user_path $path
+         2        241 ----> if test (count $new_user_path) -lt (count $fish_user_paths)...
+       215        239 -----> test (count $new_user_path) -lt (count $fish_user_paths)
+         8          8 ------> count $new_user_path
+        16         16 ------> count $fish_user_paths
+        12         12 ----> set -l local_path $PATH
+         4          4 ----> for x in $__fish_added_user_paths...
+         6          6 ----> set -g __fish_added_user_paths
+         2        709 ----> if set -q fish_user_paths...
+        11         11 -----> set -q fish_user_paths
+       194        696 -----> for x in (string split ":" -- $fish_user_paths[-1..1])...
+        14         14 ------> string split ":" -- $fish_user_paths[-1..1]
+         4        150 ------> if set -l idx (contains --index -- $x $local_path)...
+       107        138 -------> set -l idx (contains --index -- $x $local_path)
+        31         31 --------> contains --index -- $x $local_path
+         8          8 -------> set -ga __fish_added_user_paths $x
+         8          8 ------> set -p local_path $x
+         5        116 ------> if set -l idx (contains --index -- $x $local_path)...
+        87        104 -------> set -l idx (contains --index -- $x $local_path)
+        17         17 --------> contains --index -- $x $local_path
+         7          7 -------> set -ga __fish_added_user_paths $x
+         7          7 ------> set -p local_path $x
+         4         97 ------> if set -l idx (contains --index -- $x $local_path)...
+        67         86 -------> set -l idx (contains --index -- $x $local_path)
+        19         19 --------> contains --index -- $x $local_path
+         7          7 -------> set -ga __fish_added_user_paths $x
+         7          7 ------> set -p local_path $x
+         5         97 ------> if set -l idx (contains --index -- $x $local_path)...
+        68         85 -------> set -l idx (contains --index -- $x $local_path)
+        17         17 --------> contains --index -- $x $local_path
+         7          7 -------> set -ga __fish_added_user_paths $x
+         6          6 ------> set -p local_path $x
+        23         23 ----> set -xg PATH $local_path
+         3          3 --> return 0
+        13         13 > echo After
